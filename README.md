@@ -1,7 +1,8 @@
 # GRAPEVNE v2 modules
 
-Reference module repository for the GRAPEVNE v2 workflow contract. It is
-intentionally small and dependency-free.
+Reference module repository for the GRAPEVNE v2 workflow contract. It is the
+default remote module repository for GRAPEVNE and is intentionally small and
+dependency-free.
 
 ```text
 grapevne-modules/
