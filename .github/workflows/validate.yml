@@ -1,0 +1,44 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: jsbrittain/GRAPEVNE
+          ref: main
+          path: .grapevne
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Build core
+        working-directory: .grapevne/core
+        run: |
+          yarn install --immutable
+          yarn build
+
+      - name: Validate repository
+        working-directory: .grapevne/core
+        run: yarn gvne validate ../../
+
+      - name: Build flat scene
+        working-directory: .grapevne/core
+        run: |
+          yarn gvne build ../../scenes/flat.json --repo ../../ -o /tmp/gvne-flat
+
+      - name: Build composite scene
+        working-directory: .grapevne/core
+        run: |
+          yarn gvne build ../../scenes/composite.json --repo ../../ -o /tmp/gvne-composite
