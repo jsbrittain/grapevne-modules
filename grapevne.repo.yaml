@@ -1,0 +1,13 @@
+schema_version: 2
+name: grapevne-modules
+title: GRAPEVNE v2 modules
+description: Reference modules and scenes for the GRAPEVNE v2 workflow contract.
+maintainers:
+  - name: jsbrittain
+modules:
+  - path: modules/Tutorial/copy_run
+    version: 1.0.0
+  - path: modules/Tutorial/touch
+    version: 1.0.0
+  - path: modules/Tutorial/pipeline
+    version: 1.0.0

@@ -1,0 +1,7 @@
+.snakemake/
+results/
+logs/
+benchmarks/
+__pycache__/
+*.pyc
+.conda/
