@@ -127,8 +127,8 @@
         }
       },
       "config": {
-        "Start date": "2000-01-01T00:00:00.000Z",
-        "End date": "2023-12-24T00:00:00.000Z",
+        "Start date": "2000-01-01",
+        "End date": "2023-12-24",
         "Host": "Homo sapiens"
       },
       "position": {

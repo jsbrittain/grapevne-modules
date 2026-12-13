@@ -37,8 +37,8 @@ rule process_genbank_data:
         Rscript {input.script} \
             --metadata {input.metadata} \
             --fasta {input.fasta} \
-            --start-date {params.start_date} \
-            --end-date {params.end_date} \
+            --start-date "{params.start_date}" \
+            --end-date "{params.end_date}" \
             --host "{params.host}" \
             --outfile_fasta {output.fasta_files} \
             --outfile_csv {output.info_tables_csv} \
