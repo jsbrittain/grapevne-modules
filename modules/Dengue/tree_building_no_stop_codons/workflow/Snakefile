@@ -22,7 +22,7 @@ rule treebuilding_no_stop_condons:
         "Inferring maximum likelihood phylogenetic trees for major_lineages {wildcards.major_lineages} using IQ-TREE."
     shell:
         """
-        iqtree2 -s {input.aln} -m {params.model} -pre {params.prefix} -redo > {log} 2>&1
+        iqtree -s {input.aln} -m {params.model} -pre {params.prefix} -redo > {log} 2>&1
         """
 
 rule _test:
