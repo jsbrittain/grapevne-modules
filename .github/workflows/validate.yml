@@ -13,7 +13,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: jsbrittain/GRAPEVNE
-          ref: feat/dengue-v2-port
+          ref: main
           path: .grapevne
 
       - uses: actions/setup-node@v4
