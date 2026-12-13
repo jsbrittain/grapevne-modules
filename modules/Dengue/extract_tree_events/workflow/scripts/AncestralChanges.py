@@ -26,7 +26,7 @@ def main():
     (options, args) = parser.parse_args()
     
     # Load the phylogenetic tree from the specified file
-    myTree = bt.loadNewick(options.tree_file, absoluteTime=False)
+    myTree = bt.load_newick(options.tree_file, treeType="time", absoluteTime=False)
 
     # Determine the absolute time for the last sampled tip:
     # If a metadata file is provided, use the maximum date from it
@@ -41,7 +41,7 @@ def main():
         # If no metadata is provided, raise an error as we cannot determine absolute time
         raise ValueError("A metadata file must be provided to determine the absolute time.")
     
-    myTree.setAbsoluteTime(absolute_time)  # Set this to the time of the last sampled tip
+    myTree.set_absolute_time(absolute_time)  # Set this to the time of the last sampled tip
 
     myTree.traverse_tree()  # Required to set heights
     myTree.treeStats()  # Report stats about the tree
