@@ -112,7 +112,7 @@ rule translation:
         genes="E",
         ref_genomes=lambda wc: os.path.join(
             resource_folder,
-            f"reference_genomes/reference_{serotype_map[wc.serotype]}.gb"
+            f"reference_genomes/reference_{serotype_map[wc.serotype]}_E_gene.gb"
         ),
     message:
         "Translate sequences"
