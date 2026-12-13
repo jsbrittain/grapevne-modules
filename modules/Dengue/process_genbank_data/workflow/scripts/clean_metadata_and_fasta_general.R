@@ -55,8 +55,14 @@ if (!is.null(opt$extra_metadata)) {
 #Process dates
 
 process_date <- function(x){
-  date <- ifelse(nchar(x$'Isolate Collection date') == 4, paste(x$'Isolate Collection date', "06-15", sep = "-"),
-                 ifelse(nchar(x$'Isolate Collection date') == 7, paste(x$'Isolate Collection date', 15, sep = "-"), x$'Isolate Collection date'))
+  collection_date <- x$'Isolate Collection date'
+  if (inherits(collection_date, "Date")) {
+    collection_date <- format(collection_date, "%Y-%m-%d")
+  } else {
+    collection_date <- as.character(collection_date)
+  }
+  date <- ifelse(nchar(collection_date) == 4, paste(collection_date, "06-15", sep = "-"),
+                 ifelse(nchar(collection_date) == 7, paste(collection_date, 15, sep = "-"), collection_date))
   x$Date <- as.Date(parse_date_time(date, orders = c('mdy','dmy','myd','y','my','m','ymd','ym')))
   
   x <- dplyr :: select(x,-c('Isolate Collection date'))
