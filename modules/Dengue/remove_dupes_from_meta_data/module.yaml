@@ -1,0 +1,19 @@
+schema_version: 2
+kind: module
+name: remove_dupes_from_meta_data
+title: RemoveDupesFromMetaData
+version: 1.0.0
+description: Filter to remove duplicates from metadata
+ports:
+  - ref: csv
+    label: csv
+  - ref: fasta
+    label: fasta
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: remove_dupes_from_metadata

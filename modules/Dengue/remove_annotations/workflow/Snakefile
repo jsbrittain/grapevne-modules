@@ -1,0 +1,33 @@
+"""Remove annotations from a tree file
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule remove_annotations:
+    input:
+        tree = gv.input("in", "timetree_{major_lineages}/timetree.nexus"),
+    output:
+        cleaned_tree = gv.output("out", "timetree_{major_lineages}/timetree.nexus"),
+    log:
+        gv.log("remove_annotations_{major_lineages}.log")
+    # container:
+    #     "docker://evolbioinfo/gotree:v0.2.8b"
+    conda:
+        gv.env("gotree.yaml")
+    shell:
+        """
+        gotree comment clear \
+            -i {input.tree} \
+            --format nexus 1> {output.cleaned_tree} 2> {log}
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "timetree_Dengue_1/timetree.nexus"),
+        gv.output("out", "timetree_Dengue_2/timetree.nexus"),
+        gv.output("out", "timetree_Dengue_4/timetree.nexus"),
+

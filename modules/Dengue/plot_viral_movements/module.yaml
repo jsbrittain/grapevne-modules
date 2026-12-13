@@ -1,0 +1,17 @@
+schema_version: 2
+kind: module
+name: plot_viral_movements
+title: PlotViralMovements
+version: 1.0.0
+description: ""
+ports:
+  - ref: in
+    label: In
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: plot_viral_movements

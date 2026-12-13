@@ -1,0 +1,37 @@
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule reformatting:
+    input:
+        fasta_file=gv.input("in", "subsampled_{serotype}.fasta"),
+        metadata_file=gv.input("in", "subsampled_{serotype}_infoTbl.csv"),
+        script=gv.script("reformatting_iqtree_treetime.R"),
+    output:
+        cleaned_fasta=gv.output("out", "subsampled_{serotype}.fasta"),
+        cleaned_metadata=gv.output("out", "subsampled_{serotype}_infoTbl.csv"),
+    log:
+        gv.log("reformatting_{serotype}.log"),
+    conda:
+        gv.env("reformatting.yaml")
+    message:
+        "Reformat metadata and fasta files into the correct format for iqtree and treetime"
+    shell:
+        """
+        Rscript {input.script} \
+            --metadata {input.metadata_file} \
+            --fasta {input.fasta_file} \
+            --output_dir_fasta {output.cleaned_fasta} \
+            --output_dir_csv {output.cleaned_metadata} \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "subsampled_Dengue_1.fasta"),
+        gv.output("out", "subsampled_Dengue_2.fasta"),
+        gv.output("out", "subsampled_Dengue_3.fasta"),
+        gv.output("out", "subsampled_Dengue_4.fasta"),

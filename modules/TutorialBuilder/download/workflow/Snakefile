@@ -1,0 +1,22 @@
+"""Download a file from a URL."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+rule target:
+    output:
+        outfile=gv.output("out", gv.param("Filename")),
+    log:
+        gv.log("download.log"),
+    benchmark:
+        gv.benchmark("download.tsv"),
+    params:
+        url=gv.param("url"),
+    run:
+        import shutil
+        import urllib.request
+
+        with urllib.request.urlopen(params.url) as response:
+            with open(output.outfile, "wb") as destination:
+                shutil.copyfileobj(response, destination)

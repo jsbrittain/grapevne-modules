@@ -1,0 +1,36 @@
+"""Filter strains from Africa only
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+# Filter strains from africa only
+rule filter_africa_strains:
+    input:
+        script = gv.script("filter_country_strains.R"),
+        csv_file = gv.input("in", "subsampled_{major_lineages}_infoTbl.csv"),
+    output:
+        outfile = gv.output("out", "subsampled_{major_lineages}.txt"),
+    params:
+        Continent = gv.params("Continent")
+    conda:
+        gv.env("r_env_hyphy.yaml")
+    log:
+        gv.log("filter_africa_strains_{major_lineages}.log")
+    shell:
+        """
+        Rscript {input.script} \
+            --csv {input.csv_file} \
+            --Continent {params.Continent} \
+            --outfile {output.outfile} \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "subsampled_Dengue_1.txt"),
+        gv.output("out", "subsampled_Dengue_2.txt"),
+        gv.output("out", "subsampled_Dengue_4.txt"),

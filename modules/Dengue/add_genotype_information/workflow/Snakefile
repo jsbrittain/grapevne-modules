@@ -1,0 +1,36 @@
+"""Add genotype and lineage information to metadata
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule add_genotype_information:
+    input:
+        genotype=gv.input("genotype", "nextclade_output_{serotype}/nextclade.csv"),
+        metadata=gv.input("metadata", "Unaligned_{serotype}_infoTbl.csv"),
+        script=gv.script("add_genotype_information_to_metadata.R"),
+    output:
+        csv=gv.output("out", "Unaligned_{serotype}_infoTbl.csv"),
+    conda:
+        gv.env("r_env.yaml")
+    log:
+        gv.log("Unaligned_{serotype}_add_genotype.log")
+    message:
+        "Add genotype information to metadata for {wildcards.serotype}"
+    shell:
+        """
+        Rscript {input.script} \
+            --metadata {input.metadata} \
+            --genotype {input.genotype} \
+            --outfile_csv {output.csv} \
+            > {log} 2>&1
+        """
+
+rule _test:
+    input:
+        gv.output("out", "Unaligned_Dengue_1_infoTbl.csv"),
+        gv.output("out", "Unaligned_Dengue_2_infoTbl.csv"),
+        gv.output("out", "Unaligned_Dengue_3_infoTbl.csv"),
+        gv.output("out", "Unaligned_Dengue_4_infoTbl.csv"),

@@ -1,0 +1,168 @@
+{
+  "schema_version": 2,
+  "x-title": "TutorialBuilder",
+  "nodes": [
+    {
+      "id": "download",
+      "type": "source",
+      "name": "Download",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/TutorialBuilder/download",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "url": "https://raw.githubusercontent.com/jsbrittain/grapevne-modules/main/test-data/tutorial.csv",
+        "Filename": "tutorial.csv"
+      },
+      "position": {
+        "x": 20,
+        "y": 200
+      }
+    },
+    {
+      "id": "filter",
+      "type": "module",
+      "name": "Filter",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/TutorialBuilder/filter_data",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Source": "tutorial.csv",
+        "Filters": {
+          "Country_code": "GB"
+        }
+      },
+      "position": {
+        "x": 220,
+        "y": 200
+      }
+    },
+    {
+      "id": "aggregate",
+      "type": "module",
+      "name": "AggregateByMonth",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/TutorialBuilder/aggregate_by_month",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Source": "tutorial.csv",
+        "DateColumn": "Date_reported",
+        "Columns": [
+          "New_cases",
+          "Cumulative_cases",
+          "New_deaths",
+          "Cumulative_deaths"
+        ]
+      },
+      "position": {
+        "x": 420,
+        "y": 200
+      }
+    },
+    {
+      "id": "select",
+      "type": "module",
+      "name": "Select",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/TutorialBuilder/select_columns",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Source": "tutorial.csv",
+        "Columns": [
+          "Date_reported",
+          "New_cases"
+        ]
+      },
+      "position": {
+        "x": 620,
+        "y": 200
+      }
+    },
+    {
+      "id": "plot",
+      "type": "module",
+      "name": "Plot",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/TutorialBuilder/plot_data",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Source": "tutorial.csv",
+        "Column_X": "Date_reported",
+        "Column_Y": "New_cases"
+      },
+      "position": {
+        "x": 820,
+        "y": 200
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e0",
+      "source": "download",
+      "target": "filter",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e1",
+      "source": "filter",
+      "target": "aggregate",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e2",
+      "source": "aggregate",
+      "target": "select",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "e3",
+      "source": "select",
+      "target": "plot",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    }
+  ],
+  "groups": []
+}

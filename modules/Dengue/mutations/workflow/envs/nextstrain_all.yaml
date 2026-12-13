@@ -1,0 +1,11 @@
+channels:
+- conda-forge
+- bioconda
+dependencies:
+- augur>=13
+- nextalign>=2
+- nextclade>=3
+- python>=3.11
+- nodejs>=18
+- git
+- pip

@@ -1,0 +1,26 @@
+"""Filter data based on a list of criteria."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+import json
+
+gv = Grapevne(config)
+
+rule target:
+    input:
+        source=gv.input("in", gv.param("Source")),
+        script=gv.script("filter.py"),
+    output:
+        gv.output("out", gv.param("Source")),
+    log:
+        gv.log("filter.log"),
+    params:
+        filters=json.dumps(gv.param("Filters")).replace('"', "'"),
+    conda:
+        gv.env("conda.yaml"),
+    shell:
+        """
+        python {input.script} \
+            --source="{input.source}" \
+            --dest="{output}" \
+            --filters="{params.filters}"
+        """

@@ -1,0 +1,54 @@
+"""Remove duplicates with hyphy analysis
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+def workspace(path=None, workspace=None):
+    name = os.path.basename(gv.output())
+    if path:
+        return os.path.join("workspace", name, path)
+    else:
+        return os.path.join("workspace", name)
+
+
+rule hyphy_remove_dupes:
+    input:
+        fasta_file = gv.input("fasta", "subsampled_{major_lineages}.fasta"),
+        tree_file = gv.input("tree", "subsampled_{major_lineages}.treefile"),
+        bf_file = gv.resource("remove-duplicates.bf"),
+    output:
+        outfile = gv.output("out", "subsampled_{major_lineages}.fasta"),
+    params:
+        workdir = workspace("hyphy"),
+    conda:
+        gv.env("hyphy.yaml")
+    log:
+        gv.log("hyphy_remove_dupes_{major_lineages}.log")
+    shell:
+        """
+        # Create and navigate to the temporary work directory
+        ROOTDIR=$(pwd)
+        mkdir -p {params.workdir}
+        cp {input.fasta_file} {params.workdir}
+        cp {input.tree_file} {params.workdir}
+        cp {input.bf_file} {params.workdir}
+
+        # Ensure the target output directory exists
+        mkdir -p $(dirname {output.outfile})
+
+        # Execute the HyPhy gv.script(cd {params.workdir};
+        hyphy remove-duplicates.bf \
+            --msa $(basename {input.fasta_file}) \
+            --tree $(basename {input.tree_file}) \
+            --output $ROOTDIR/{output.outfile} \
+            ENV="DATA_FILE_PRINT_FORMAT=9" \) > {log} 2>&1
+        """
+
+rule _test:
+    input:
+        gv.output("out", "subsampled_Dengue_1.fasta"),
+        gv.output("out", "subsampled_Dengue_2.fasta"),
+        gv.output("out", "subsampled_Dengue_4.fasta"),

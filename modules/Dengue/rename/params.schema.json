@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "Input Pattern": {
+      "type": "string"
+    },
+    "Output Pattern": {
+      "type": "string"
+    },
+    "Triggers": {
+      "type": "object",
+      "properties": {
+        "Parse inputs": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

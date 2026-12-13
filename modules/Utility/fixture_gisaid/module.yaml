@@ -1,0 +1,17 @@
+schema_version: 2
+kind: module
+name: fixture_gisaid
+title: FixtureGISAID
+version: 1.0.0
+description: Synthetic GISAID-format fixture for development and CI. Not real GISAID
+  data.
+ports: []
+outputs:
+- ref: out
+  namespace: out
+  label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: target

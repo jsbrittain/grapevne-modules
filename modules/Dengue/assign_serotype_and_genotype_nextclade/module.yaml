@@ -1,0 +1,17 @@
+schema_version: 2
+kind: module
+name: assign_serotype_and_genotype_nextclade
+title: AssignSerotypeAndGenotypeNextclade
+version: 1.0.0
+description: Assign Genotype Using Nextclade
+ports:
+  - ref: in
+    label: In
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: assign_serotype_and_genotype_nextclade

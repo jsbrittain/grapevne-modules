@@ -1,0 +1,19 @@
+schema_version: 2
+kind: module
+name: merge_genbank_gisaid
+title: MergeGenbankGISAID
+version: 1.0.0
+description: Merge GenBank and GISAID data and remove duplicates
+ports:
+  - ref: genbank
+    label: genbank
+  - ref: gisaid
+    label: gisaid
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: merge_genbank_gisaid_data

@@ -1,0 +1,62 @@
+"""Segregating E gene and Whole Genomes and performing quaility control
+
+This module takes aligned virus sequences and segregates the envelope gene (EG) and whole genomes (WG). It then performs quality control on the sequences.
+
+Params:
+  WG Threshold (number): Whole Genome Threshold
+  EG Threshold (number): Envelope Gene Threshold
+  Serotypes (list of str): List of serotype names (e.g. Dengue_1, etc.)
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule split_genome_and_QC:
+    input:
+        fasta_files=expand(
+            gv.input("in", "Aligned_{serotype}/nextalign.aligned.fasta"),
+            serotype=gv.params("Serotypes"),
+        ),
+        script=gv.script("Seperate_EG_and_WG.R"),
+    output:
+        E_gene_dir=expand(
+            gv.output("out", "{serotype}_EG.fasta"),
+            serotype=gv.params("Serotypes"),
+        ),
+        WG_gene_dir=expand(
+            gv.output("out", "{serotype}_WG.fasta"),
+            serotype=gv.params("Serotypes"),
+        ),
+    params:
+        wg_threshold=gv.params("WG Threshold"),
+        eg_threshold=gv.params("EG Threshold"),
+        indir=gv.input("in"),
+        outdir=gv.output(),
+    log:
+        gv.log("split_genome_and_QC.log")
+    message:
+        (
+            "Segregating E gene and whole genomes from aligned Dengue virus sequences "
+            "and performing quality control."
+        )
+    conda:
+        gv.env("conda.yaml")
+    shell:
+        """
+        Rscript {input.script} \
+            --WG_threshold {params.wg_threshold} \
+            --EG_threshold {params.eg_threshold} \
+            --input_dir {params.indir} \
+            --output_dir {params.outdir} \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "Dengue_1_EG.fasta"),
+        gv.output("out", "Dengue_2_EG.fasta"),
+        gv.output("out", "Dengue_3_EG.fasta"),
+        gv.output("out", "Dengue_4_EG.fasta"),

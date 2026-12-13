@@ -1,0 +1,36 @@
+# Step 9: Discrete trait reconstruction
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule mugration:
+    input:
+        time_tree=gv.input("treetime", "timetree_{serotype}.tree"),
+        metadata=gv.input("subsample", "subsampled_{serotype}_infoTbl.csv"),
+    output:
+        traits=gv.output("out", "traits_{serotype}.json"),
+    conda:
+        gv.env("nextstrain_all.yaml")
+    log:
+        gv.log("mugration_{serotype}.log"),
+    message:
+        "Use Discrete Trait Reconstruction for country and state"
+    shell:
+        """
+        augur traits \
+            --tree {input.time_tree} \
+            --metadata {input.metadata} \
+            --columns Country State \
+            --confidence \
+            --output {output.traits} > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "traits_Dengue_1.json"),
+        gv.output("out", "traits_Dengue_2.json"),
+        gv.output("out", "traits_Dengue_3.json"),
+        gv.output("out", "traits_Dengue_4.json"),

@@ -1,0 +1,50 @@
+"""Inferring time-calibrated trees for each Dengue virus serotype
+
+Params:
+    Clock filter IQD (number): Interquartile range for clock filter
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule treetime:
+    input:
+        ml_tree=gv.input("fasta", "subsampled_{serotype}.treefile"),
+        aln=gv.input("metadata", "subsampled_{serotype}.fasta"),
+        metadata=gv.input("metadata", "subsampled_{serotype}_infoTbl.csv"),
+    output:
+        tree=gv.output("out", "timetree_{serotype}.tree"),
+        branch_lengths=gv.output("out", "{serotype}_branch_lengths.json"),
+    params:
+        clock_filter=gv.params("Clock filter IQD"),
+    conda:
+        gv.env("nextstrain_all.yaml")
+    log:
+        gv.log("treetime_{serotype}.log"),
+    message:
+        "Inferring time-calibrated trees for each Dengue virus serotype."
+    shell:
+        """
+        augur refine \
+            --tree {input.ml_tree} \
+            --alignment {input.aln} \
+            --metadata {input.metadata} \
+            --output-tree {output.tree} \
+            --output-node-data {output.branch_lengths} \
+            --timetree \
+            --coalescent opt \
+            --date-confidence \
+            --clock-filter-iqd {params.clock_filter} \
+            --root best \
+            2>&1 | tee {log}
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "timetree_Dengue_1.tree"),
+        gv.output("out", "timetree_Dengue_2.tree"),
+        gv.output("out", "timetree_Dengue_3.tree"),
+        gv.output("out", "timetree_Dengue_4.tree"),

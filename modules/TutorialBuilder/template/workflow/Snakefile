@@ -1,0 +1,20 @@
+"""Template module."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+rule target:
+    input:
+        infile=gv.input("in", gv.param("infile")),
+        script=gv.script("test.sh"),
+    output:
+        gv.output("out", gv.param("outfile")),
+    log:
+        gv.log("template.log"),
+    benchmark:
+        gv.benchmark("template.tsv"),
+    conda:
+        gv.env("conda.yaml"),
+    shell:
+        "{input.script} {input.infile} {output}"

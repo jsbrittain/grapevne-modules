@@ -1,0 +1,19 @@
+schema_version: 2
+kind: module
+name: hyphy_remove_dupes
+title: HyphyRemoveDupes
+version: 1.0.0
+description: Remove duplicates with hyphy analysis
+ports:
+  - ref: fasta
+    label: fasta
+  - ref: tree
+    label: tree
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: hyphy_remove_dupes

@@ -1,0 +1,11 @@
+"""Hello World example module."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+rule target:
+    output:
+        gv.output("out", gv.param("trigger", "hello.txt"))
+    shell:
+        "touch {output}"

@@ -1,0 +1,28 @@
+"""Aggregate data by month."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+import json
+
+gv = Grapevne(config)
+
+rule target:
+    input:
+        source=gv.input("in", gv.param("Source")),
+        script=gv.script("aggregate.py"),
+    output:
+        gv.output("out", gv.param("Source")),
+    log:
+        gv.log("aggregate.log"),
+    params:
+        datecol=gv.param("DateColumn"),
+        cols=json.dumps(gv.param("Columns")).replace('"', "'"),
+    conda:
+        gv.env("conda.yaml"),
+    shell:
+        """
+        python {input.script} \
+            --source="{input.source}" \
+            --dest="{output}" \
+            --datecol="{params.datecol}" \
+            --cols="{params.cols}"
+        """

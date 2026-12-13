@@ -1,0 +1,33 @@
+# Step 8: Translate sequences
+configfile: "config/config.yaml"
+import os
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule plot_viral_movements:
+    input:
+        events_file=gv.input("in", "{major_lineages}/annotated_tree_events.csv"),
+        script=gv.script("plot_viral_movements.R"),
+    output:
+        plot_file=gv.output("out", "{major_lineages}.png"),
+    conda:
+        gv.env("r_env_maps.yaml")
+    log:
+        gv.log("{major_lineages}.log")
+    shell:
+        """
+        Rscript {input.script} \
+            --input {input.events_file} \
+            --output {output.plot_file} \
+            2>&1 | tee {log}
+        """
+
+
+rule _test:
+    input:
+        expand(
+            gv.output("out", "{major_lineages}/annotated_tree_events.csv", ),
+            major_lineages=["Dengue_1", "Dengue_2", "Dengue_3", "Dengue_4"],
+        ),

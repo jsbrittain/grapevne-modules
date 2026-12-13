@@ -1,0 +1,34 @@
+"""HyPhy selection pressure w/ FEL
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule hyphy_fel:
+    input:
+        alignment_file = gv.input("in", "subsampled_{major_lineages}.fasta"),
+    output:
+        outfile = gv.output("out", "fel_{major_lineages}.json"),
+    threads:
+        gv.params("threads"),
+    conda:
+        gv.env("hyphy.yaml")
+    log:
+        gv.log("hyphy_fel_{major_lineages}.log")
+    shell:
+        """
+        mpirun -np {threads} \
+            HYPHYMPI fel \
+            --alignment {input.alignment_file} \
+            --output {output.outfile} \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "fel_Dengue_1.json"),
+        gv.output("out", "fel_Dengue_2.json"),
+        gv.output("out", "fel_Dengue_4.json"),

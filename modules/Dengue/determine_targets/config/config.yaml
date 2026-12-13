@@ -1,0 +1,4 @@
+Input Pattern: "{sample}.fasta"
+Output Pattern: "{sample}.csv"
+Triggers:
+  Parse inputs: mark

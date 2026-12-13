@@ -1,0 +1,54 @@
+"""Acquisition of Genomic Data and Metadata from GenBank
+
+GenBank is the NIH genetic sequence database, an annotated collection of all publicly available DNA sequences (https://www.ncbi.nlm.nih.gov/genbank/).
+
+Params:
+    Sequence (str): The taxon of the virus genome to be acquired
+    Data format (str): The format of the data to be acquired
+    Date (str): The date after which the data was released (e.g. '01/01/2010')
+    Command line arguments (list): Additional command line arguments to be passed to the NCBI datasets command
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule acquire_data:
+    output:
+        zip=gv.output("out", "genbank_data.zip"),
+        metadata=gv.output("out", "metadata.tsv"),
+        fasta=gv.output("out", "ncbi_dataset/data/genomic.fna"),
+    log:
+        gv.log("acquire_data.log"),
+    message:
+        "Acquiring Genomic Data and Metadata from NCBI database"
+    conda:
+        gv.env("ncbi_datasets_env.yaml")
+    params:
+        outdir=gv.output(),
+        sequence=gv.params("Sequence"),
+        cli=" ".join(gv.params("Command line arguments")),
+        dataformat=gv.params("Data format"),
+        date=gv.params("Date"),
+    shell:
+        """
+        # Download the data and metadata
+        datasets download {params.sequence} \
+            {params.cli} \
+            --released-after {params.date} \
+            --filename {output.zip} &> {log}
+        datasets summary {params.sequence} \
+            {params.cli} \
+            --released-after {params.date} \
+            --as-json-lines \
+        | dataformat tsv {params.dataformat} > {output.metadata} 2>> {log}
+        
+        # Unzip the downloaded data
+        unzip -od {params.outdir} {output.zip}
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "ncbi_dataset/data/genomic.fna"),

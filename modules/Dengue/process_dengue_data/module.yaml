@@ -1,0 +1,17 @@
+schema_version: 2
+kind: module
+name: process_dengue_data
+title: ProcessDengueData
+version: 1.0.0
+description: Split input data into Dengue serotypes, add serotypes to sequence name and generate
+ports:
+  - ref: in
+    label: In
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: process_dengue_data

@@ -1,0 +1,33 @@
+"""Filter to remove duplicates from metadata
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule remove_dupes_from_metadata:
+    input:
+        script = gv.script("filter_hyphy_metadata.R"),
+        csv_file = gv.input("csv", "subsampled_{major_lineages}_infoTbl.csv"),
+        fasta = gv.input("fasta", "subsampled_{major_lineages}.fasta"),
+    output:
+        outfile = gv.output("out", "subsampled_{major_lineages}_infoTbl.csv"),
+    conda:
+        gv.env("r_env_hyphy.yaml")
+    log:
+        gv.log("hyphy_metadata_{major_lineages}.log")
+    shell:
+        """
+        Rscript {input.script} \
+            --csv {input.csv_file} \
+            --fasta {input.fasta} \
+            --outfile {output.outfile} \
+            > {log} 2>&1
+        """
+
+rule _test:
+    input:
+        gv.output("out", "subsampled_Dengue_1_infoTbl.csv"),
+        gv.output("out", "subsampled_Dengue_2_infoTbl.csv"),
+        gv.output("out", "subsampled_Dengue_4_infoTbl.csv"),

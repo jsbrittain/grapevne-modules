@@ -1,0 +1,53 @@
+"""Sequence alignment for Dengue serotypes"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+# Set up a rule if concrete targets are specified
+try:
+    if gv.param('targets', None):
+        rule target:
+            input:
+                expand(
+                    gv.output("out", "Aligned_{target}/nextalign.aligned.fasta"),
+                    target=gv.param('targets')
+                ),
+except ValueError:
+    pass
+
+
+rule sequence_alignment:
+    input:
+        sequences=gv.input("in", "Unaligned_{serotype}.fasta"),
+        reference=gv.resource("reference_genomes/reference_{serotype}.fasta"),
+        genemap=gv.resource("genemap/genemap_{serotype}.gff"),
+    output:
+        fasta=gv.output("out", "Aligned_{serotype}/nextalign.aligned.fasta"),
+    log:
+        gv.log("sequence_alignment_{serotype}.log"),
+    conda:
+        gv.env("alignment.yaml")
+    message:
+        "Running sequence alignment for Dengue serotypes"
+    params:
+        output_serotype=gv.output("out", "Aligned_{serotype}"),
+        resources_dir=gv.resource(''),
+    shell:
+        """
+        mkdir -p {params.output_serotype}
+        nextalign run \
+            {input.sequences} \
+            --reference={input.reference} \
+            --genemap={input.genemap} \
+            --output-fasta={output.fasta} > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "Aligned_Dengue_1/nextalign.aligned.fasta"),
+        gv.output("out", "Aligned_Dengue_2/nextalign.aligned.fasta"),
+        gv.output("out", "Aligned_Dengue_3/nextalign.aligned.fasta"),
+        gv.output("out", "Aligned_Dengue_4/nextalign.aligned.fasta"),

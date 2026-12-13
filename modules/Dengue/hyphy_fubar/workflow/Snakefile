@@ -1,0 +1,40 @@
+"""HyPhy selection pressure w/ FUBAR
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule hyphy_fubar:
+    input:
+        alignment_file = gv.input("in", "subsampled_{major_lineages}.fasta"),
+    output:
+        outfile = gv.output("out", "fubar_{major_lineages}.json"),
+        cache = gv.output("out", "fubar_{major_lineages}.cache"),
+    threads:
+        gv.params("threads")
+    conda:
+        gv.env("hyphy.yaml")
+    log:
+        gv.log("hyphy_fubar_{major_lineages}.log")
+    shell:
+        """
+        mpirun -np {threads} \
+            HYPHYMPI fubar \
+            --alignment {input.alignment_file} \
+            > {log} 2>&1
+        
+        mv {input.alignment_file}.FUBAR.json {output.outfile}
+        mv {input.alignment_file}.FUBAR.cache {output.cache}
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "fubar_Dengue_1.json"),
+        gv.output("out", "fubar_Dengue_1.cache"),
+        gv.output("out", "fubar_Dengue_2.json"),
+        gv.output("out", "fubar_Dengue_2.cache"),
+        gv.output("out", "fubar_Dengue_4.json"),
+        gv.output("out", "fubar_Dengue_4.cache"),

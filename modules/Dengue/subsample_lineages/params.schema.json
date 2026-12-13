@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "Number sequences (local)": {
+      "type": "string"
+    },
+    "Number sequences (background)": {
+      "type": "number"
+    },
+    "Time interval": {
+      "type": "string"
+    },
+    "Sampling method": {
+      "type": "string"
+    },
+    "Triggers": {
+      "type": "object",
+      "properties": {
+        "Parse inputs": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

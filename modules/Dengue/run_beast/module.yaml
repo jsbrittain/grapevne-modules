@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: run_beast
+title: RunBeast
+version: 1.0.0
+description: Thorney BEAST
+ports:
+  - ref: in
+    label: in
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: run_beast

@@ -1,0 +1,37 @@
+"""HyPhy selection pressure w/ Contrast-FEL
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule hyphy_contrast_fel:
+    input:
+        alignment_file = gv.input("in", "subsampled_{major_lineages}.fasta"),
+    output:
+        outfile = gv.output("out", "contrast_fel_{major_lineages}.json"),
+    params:
+        branch_set = gv.params("Branch Set"),
+    threads:
+        gv.params("threads")
+    conda:
+        gv.env("hyphy.yaml")
+    log:
+        gv.log("hyphy_contrast_fel_{major_lineages}.log")
+    shell:
+        """
+        mpirun -np {threads} \
+            HYPHYMPI contrast-fel \
+            --alignment {input.alignment_file} \
+            --branch-set {params.branch_set} \
+            --output {output.outfile} \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "contrast_fel_Dengue_1.json"),
+        gv.output("out", "contrast_fel_Dengue_2.json"),
+        gv.output("out", "contrast_fel_Dengue_4.json"),

@@ -1,0 +1,20 @@
+"""Synthetic GISAID-format fixture for development and CI."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+stem = gv.param("stem", "gisaid_arbo_2024_11_18_17")
+
+rule target:
+    input:
+        fasta=gv.resource(f"{stem}.fasta"),
+        metadata=gv.resource(f"{stem}.tsv"),
+    output:
+        fasta=gv.output("out", f"{stem}.fasta"),
+        metadata=gv.output("out", f"{stem}.tsv"),
+    shell:
+        """
+        cp {input.fasta} {output.fasta}
+        cp {input.metadata} {output.metadata}
+        """

@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: aggregate_by_month
+title: AggregateByMonth
+version: 1.0.0
+description: Aggregate data by month.
+ports:
+- ref: in
+  label: in
+outputs:
+- ref: out
+  namespace: out
+  label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: target
