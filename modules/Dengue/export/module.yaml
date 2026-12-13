@@ -1,0 +1,25 @@
+schema_version: 2
+kind: module
+name: export
+title: Export
+version: 1.0.0
+description: ""
+ports:
+  - ref: treetime
+    label: treetime
+  - ref: translation
+    label: translation
+  - ref: subsample
+    label: subsample
+  - ref: mutations
+    label: mutations
+  - ref: mugrations
+    label: mugrations
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: all

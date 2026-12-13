@@ -1,0 +1,20 @@
+schema_version: 2
+kind: module
+name: hyphy_label_trees
+title: HyphyLabelTrees
+version: 1.0.0
+description: Label tree with Hyphy analysis
+ports:
+  - ref: tree
+    label: tree
+  - ref: strains
+    label: strains
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: hyphy_label_trees

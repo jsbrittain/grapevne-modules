@@ -1,0 +1,1316 @@
+{
+  "schema_version": 2,
+  "x-title": "Dengue DTA",
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "source",
+      "name": "DownloadGenbank",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/download_genbank",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Sequence": "virus genome taxon \"Dengue Virus\"",
+        "Data format": "virus-genome",
+        "Date": "01/01/2010",
+        "Command line arguments": []
+      },
+      "position": {
+        "x": 20,
+        "y": 325
+      }
+    },
+    {
+      "id": "n1",
+      "type": "source",
+      "name": "LinkLocalFolder",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Utility/link_local_folder",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "folder": "/data"
+      },
+      "position": {
+        "x": 20,
+        "y": 405
+      }
+    },
+    {
+      "id": "n2",
+      "type": "module",
+      "name": "ProcessGisaidData",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/process_gisaid_data",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Filename": "gisaid_arbo_2024_11_18_17",
+        "Start date": "2000-01-01",
+        "End date": "2024-11-18",
+        "Host": "Human"
+      },
+      "position": {
+        "x": 220,
+        "y": 405
+      }
+    },
+    {
+      "id": "n3",
+      "type": "module",
+      "name": "ProcessDengueData",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/process_dengue_data",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 620,
+        "y": 365
+      }
+    },
+    {
+      "id": "n4",
+      "type": "module",
+      "name": "MergeGenbankGISAID",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/merge_genbank_gisaid",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 420,
+        "y": 365
+      }
+    },
+    {
+      "id": "n5",
+      "type": "module",
+      "name": "ProcessGenbankData",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/process_genbank_data",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Start date": "2000-01-01T00:00:00.000Z",
+        "End date": "2023-12-24T00:00:00.000Z",
+        "Host": "Homo sapiens"
+      },
+      "position": {
+        "x": 220,
+        "y": 325
+      }
+    },
+    {
+      "id": "n6",
+      "type": "module",
+      "name": "SequenceAlignment",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/sequence_alignment",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 820,
+        "y": 430
+      }
+    },
+    {
+      "id": "n7",
+      "type": "module",
+      "name": "AssignSerotypeAndGenotypeNextclade",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/assign_serotype_and_genotype_nextclade",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 820,
+        "y": 315
+      }
+    },
+    {
+      "id": "n8",
+      "type": "module",
+      "name": "SplitGenomeAndQC",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/split_genome_and_qc",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "WG Threshold": 0.31,
+        "EG Threshold": 0.31,
+        "Serotypes": [
+          "Dengue_1",
+          "Dengue_2",
+          "Dengue_3",
+          "Dengue_4"
+        ]
+      },
+      "position": {
+        "x": 1020,
+        "y": 430
+      }
+    },
+    {
+      "id": "n9",
+      "type": "module",
+      "name": "AddGenotypeInformation",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/add_genotype_information",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 1020,
+        "y": 340
+      }
+    },
+    {
+      "id": "n10",
+      "type": "module",
+      "name": "FilterGenotypesData",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/filter_genotypes_data",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Min count": 100,
+        "Target": "Africa",
+        "Classification": "Major_Lineage"
+      },
+      "position": {
+        "x": 1220,
+        "y": 380
+      }
+    },
+    {
+      "id": "n11",
+      "type": "module",
+      "name": "PartitionIntoGenotypes",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/partition_into_genotypes",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Serotypes": [
+          "Dengue_1",
+          "Dengue_2",
+          "Dengue_3",
+          "Dengue_4"
+        ]
+      },
+      "position": {
+        "x": 1420,
+        "y": 380
+      }
+    },
+    {
+      "id": "n12",
+      "type": "module",
+      "name": "SubsampleLineages",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/subsample_lineages",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Number sequences (local)": "all",
+        "Number sequences (background)": 0.3,
+        "Time interval": "Year",
+        "Sampling method": "Even",
+        "Triggers": {
+          "Parse inputs": "mark"
+        }
+      },
+      "position": {
+        "x": 1620,
+        "y": 525
+      }
+    },
+    {
+      "id": "n13",
+      "type": "module",
+      "name": "Reformatting",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/reformatting",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 1820,
+        "y": 525
+      }
+    },
+    {
+      "id": "n14",
+      "type": "module",
+      "name": "DetermineTargets",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/determine_targets",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Input Pattern": "{sample}.fasta",
+        "Output Pattern": "dengue_{sample}.json",
+        "Triggers": {
+          "Parse inputs": "mark"
+        }
+      },
+      "position": {
+        "x": 3020,
+        "y": 50
+      }
+    },
+    {
+      "id": "n15",
+      "type": "module",
+      "name": "Export",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/export",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 2820,
+        "y": 150
+      }
+    },
+    {
+      "id": "n16",
+      "type": "module",
+      "name": "TreeTime",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/tree_time",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Clock filter IQD": 3
+      },
+      "position": {
+        "x": 2220,
+        "y": 295
+      }
+    },
+    {
+      "id": "n17",
+      "type": "module",
+      "name": "Translation",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/translation",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 2620,
+        "y": 295
+      }
+    },
+    {
+      "id": "n18",
+      "type": "module",
+      "name": "Mutations",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/mutations",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 2420,
+        "y": 210
+      }
+    },
+    {
+      "id": "n19",
+      "type": "module",
+      "name": "Mugration",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/mugration",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 2420,
+        "y": 100
+      }
+    },
+    {
+      "id": "n20",
+      "type": "module",
+      "name": "TreeBuilding",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/tree_building",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Model": "HKY+F+I",
+        "Command line arguments": ""
+      },
+      "position": {
+        "x": 2020,
+        "y": 500
+      }
+    },
+    {
+      "id": "n21",
+      "type": "module",
+      "name": "Rename",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/rename",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Input Pattern": "{sample}.fasta",
+        "Output Pattern": "subsampled_{sample}.fasta",
+        "Triggers": {
+          "Parse inputs": "mark"
+        }
+      },
+      "position": {
+        "x": 2220,
+        "y": 200
+      }
+    },
+    {
+      "id": "n22",
+      "type": "module",
+      "name": "TreeTimeBioconda",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/tree_time_bioconda",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Clock rate": 0.0008,
+        "Clock rate (SD)": 0.0004
+      },
+      "position": {
+        "x": 2220,
+        "y": 600
+      }
+    },
+    {
+      "id": "n23",
+      "type": "module",
+      "name": "PruneTree",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/prune_tree",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 2420,
+        "y": 600
+      }
+    },
+    {
+      "id": "n24",
+      "type": "module",
+      "name": "RemoveIncongruentSequences",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/remove_incongruent_sequences",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 2620,
+        "y": 50
+      }
+    },
+    {
+      "id": "n25",
+      "type": "module",
+      "name": "DetermineTargets_1",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/determine_targets",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Input Pattern": "{sample}.fasta",
+        "Output Pattern": "subsampled_{sample}.fasta",
+        "Triggers": {
+          "Parse inputs": "mark"
+        }
+      },
+      "position": {
+        "x": 2820,
+        "y": 20
+      }
+    },
+    {
+      "id": "n26",
+      "type": "module",
+      "name": "TreeTimeMugration_Country",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/tree_time_mugration",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Attribute": "Country"
+      },
+      "position": {
+        "x": 2620,
+        "y": 700
+      }
+    },
+    {
+      "id": "n27",
+      "type": "module",
+      "name": "ExtractTreeEvents",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/extract_tree_events",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Trait": "Country"
+      },
+      "position": {
+        "x": 2820,
+        "y": 675
+      }
+    },
+    {
+      "id": "n28",
+      "type": "module",
+      "name": "PlotViralMovements",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/plot_viral_movements",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 3020,
+        "y": 675
+      }
+    },
+    {
+      "id": "n29",
+      "type": "module",
+      "name": "DetermineTargets_2",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/determine_targets",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Input Pattern": "{sample}.fasta",
+        "Output Pattern": "{sample}.png",
+        "Triggers": {
+          "Parse inputs": "mark"
+        }
+      },
+      "position": {
+        "x": 3220,
+        "y": 525
+      }
+    },
+    {
+      "id": "n30",
+      "type": "module",
+      "name": "TreeTimeMugration_Continent",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/tree_time_mugration",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Attribute": "Continent"
+      },
+      "position": {
+        "x": 2620,
+        "y": 575
+      }
+    },
+    {
+      "id": "n31",
+      "type": "module",
+      "name": "Fertree",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/fertree",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Spatial scale": "Continent",
+        "Location": "Africa"
+      },
+      "position": {
+        "x": 2820,
+        "y": 525
+      }
+    },
+    {
+      "id": "n32",
+      "type": "module",
+      "name": "DetermineTargets_3",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/determine_targets",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Input Pattern": "{sample}.fasta",
+        "Output Pattern": "{sample}.png",
+        "Triggers": {
+          "Parse inputs": "mark"
+        }
+      },
+      "position": {
+        "x": 3220,
+        "y": 785
+      }
+    },
+    {
+      "id": "n33",
+      "type": "module",
+      "name": "DetermineTargets_4",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/determine_targets",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Input Pattern": "{sample}.fasta",
+        "Output Pattern": "transmission_lineages_{sample}.csv",
+        "Triggers": {
+          "Parse inputs": "mark"
+        }
+      },
+      "position": {
+        "x": 3020,
+        "y": 500
+      }
+    },
+    {
+      "id": "n34",
+      "type": "module",
+      "name": "PlotViralMovements_1",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/plot_viral_movements",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "position": {
+        "x": 3020,
+        "y": 810
+      }
+    },
+    {
+      "id": "n35",
+      "type": "module",
+      "name": "ExtractTreeEvents_State",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/extract_tree_events",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Trait": "State"
+      },
+      "position": {
+        "x": 2820,
+        "y": 810
+      }
+    },
+    {
+      "id": "n36",
+      "type": "module",
+      "name": "TreeTimeMugration_State",
+      "source": {
+        "type": "github",
+        "repo": "jsbrittain/grapevne-modules",
+        "manifest_version": 2,
+        "path": "modules/Dengue/tree_time_mugration",
+        "ref": {
+          "kind": "branch",
+          "value": "main"
+        }
+      },
+      "config": {
+        "Attribute": "State"
+      },
+      "position": {
+        "x": 2620,
+        "y": 835
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "reactflow__edge-n0out-n5in",
+      "source": "n0",
+      "target": "n5",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n1out-n2in",
+      "source": "n1",
+      "target": "n2",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n2out-n4gisaid",
+      "source": "n2",
+      "target": "n4",
+      "sourceHandle": "out",
+      "targetHandle": "gisaid",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n5out-n4genbank",
+      "source": "n5",
+      "target": "n4",
+      "sourceHandle": "out",
+      "targetHandle": "genbank",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n4out-n3in",
+      "source": "n4",
+      "target": "n3",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n3out-n6in",
+      "source": "n3",
+      "target": "n6",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n3out-n7in",
+      "source": "n3",
+      "target": "n7",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n6out-n8in",
+      "source": "n6",
+      "target": "n8",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n3out-n9metadata",
+      "source": "n3",
+      "target": "n9",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n7out-n9genotype",
+      "source": "n7",
+      "target": "n9",
+      "sourceHandle": "out",
+      "targetHandle": "genotype",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n8out-n10fasta",
+      "source": "n8",
+      "target": "n10",
+      "sourceHandle": "out",
+      "targetHandle": "fasta",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n9out-n10metadata",
+      "source": "n9",
+      "target": "n10",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n10out-n11fasta",
+      "source": "n10",
+      "target": "n11",
+      "sourceHandle": "out",
+      "targetHandle": "fasta",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n10out-n11metadata",
+      "source": "n10",
+      "target": "n11",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n12out-n13in",
+      "source": "n12",
+      "target": "n13",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n11out-n12in",
+      "source": "n11",
+      "target": "n12",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n15out-n14target",
+      "source": "n15",
+      "target": "n14",
+      "sourceHandle": "out",
+      "targetHandle": "target",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n16out-n15treetime",
+      "source": "n16",
+      "target": "n15",
+      "sourceHandle": "out",
+      "targetHandle": "treetime",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n17out-n15translation",
+      "source": "n17",
+      "target": "n15",
+      "sourceHandle": "out",
+      "targetHandle": "translation",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n15subsample",
+      "source": "n13",
+      "target": "n15",
+      "sourceHandle": "out",
+      "targetHandle": "subsample",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n18out-n15mutations",
+      "source": "n18",
+      "target": "n15",
+      "sourceHandle": "out",
+      "targetHandle": "mutations",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n19out-n15mugrations",
+      "source": "n19",
+      "target": "n15",
+      "sourceHandle": "out",
+      "targetHandle": "mugrations",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n20out-n16fasta",
+      "source": "n20",
+      "target": "n16",
+      "sourceHandle": "out",
+      "targetHandle": "fasta",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n16metadata",
+      "source": "n13",
+      "target": "n16",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n20in",
+      "source": "n13",
+      "target": "n20",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n11out-n21in",
+      "source": "n11",
+      "target": "n21",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n16out-n19treetime",
+      "source": "n16",
+      "target": "n19",
+      "sourceHandle": "out",
+      "targetHandle": "treetime",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n19subsample",
+      "source": "n13",
+      "target": "n19",
+      "sourceHandle": "out",
+      "targetHandle": "subsample",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n18out-n17mutations",
+      "source": "n18",
+      "target": "n17",
+      "sourceHandle": "out",
+      "targetHandle": "mutations",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n11out-n14generator",
+      "source": "n11",
+      "target": "n14",
+      "sourceHandle": "out",
+      "targetHandle": "generator",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n16out-n18metadata",
+      "source": "n16",
+      "target": "n18",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n21out-n18fasta",
+      "source": "n21",
+      "target": "n18",
+      "sourceHandle": "out",
+      "targetHandle": "fasta",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n16out-n17treetime",
+      "source": "n16",
+      "target": "n17",
+      "sourceHandle": "out",
+      "targetHandle": "treetime",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n20out-n22fasta",
+      "source": "n20",
+      "target": "n22",
+      "sourceHandle": "out",
+      "targetHandle": "fasta",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n22metadata",
+      "source": "n13",
+      "target": "n22",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n22out-n23in",
+      "source": "n22",
+      "target": "n23",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n23out-n24fasta",
+      "source": "n23",
+      "target": "n24",
+      "sourceHandle": "out",
+      "targetHandle": "fasta",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n24metadata",
+      "source": "n13",
+      "target": "n24",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n24out-n25target",
+      "source": "n24",
+      "target": "n25",
+      "sourceHandle": "out",
+      "targetHandle": "target",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n11out-n25generator",
+      "source": "n11",
+      "target": "n25",
+      "sourceHandle": "out",
+      "targetHandle": "generator",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n26metadata",
+      "source": "n13",
+      "target": "n26",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n23out-n26nexus",
+      "source": "n23",
+      "target": "n26",
+      "sourceHandle": "out",
+      "targetHandle": "nexus",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n26out-n27nexus",
+      "source": "n26",
+      "target": "n27",
+      "sourceHandle": "out",
+      "targetHandle": "nexus",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n27metadata",
+      "source": "n13",
+      "target": "n27",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n27out-n28in",
+      "source": "n27",
+      "target": "n28",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n28out-n29target",
+      "source": "n28",
+      "target": "n29",
+      "sourceHandle": "out",
+      "targetHandle": "target",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n11out-n29generator",
+      "source": "n11",
+      "target": "n29",
+      "sourceHandle": "out",
+      "targetHandle": "generator",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n23out-n30nexus",
+      "source": "n23",
+      "target": "n30",
+      "sourceHandle": "out",
+      "targetHandle": "nexus",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n30metadata",
+      "source": "n13",
+      "target": "n30",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n30out-n31nexus",
+      "source": "n30",
+      "target": "n31",
+      "sourceHandle": "out",
+      "targetHandle": "nexus",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n31metadata",
+      "source": "n13",
+      "target": "n31",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n31out-n33target",
+      "source": "n31",
+      "target": "n33",
+      "sourceHandle": "out",
+      "targetHandle": "target",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n11out-n33generator",
+      "source": "n11",
+      "target": "n33",
+      "sourceHandle": "out",
+      "targetHandle": "generator",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n34out-n32target",
+      "source": "n34",
+      "target": "n32",
+      "sourceHandle": "out",
+      "targetHandle": "target",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n35out-n34in",
+      "source": "n35",
+      "target": "n34",
+      "sourceHandle": "out",
+      "targetHandle": "in",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n36out-n35nexus",
+      "source": "n36",
+      "target": "n35",
+      "sourceHandle": "out",
+      "targetHandle": "nexus",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n35metadata",
+      "source": "n13",
+      "target": "n35",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n13out-n36metadata",
+      "source": "n13",
+      "target": "n36",
+      "sourceHandle": "out",
+      "targetHandle": "metadata",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n23out-n36nexus",
+      "source": "n23",
+      "target": "n36",
+      "sourceHandle": "out",
+      "targetHandle": "nexus",
+      "type": "smoothstep"
+    },
+    {
+      "id": "reactflow__edge-n11out-n32generator",
+      "source": "n11",
+      "target": "n32",
+      "sourceHandle": "out",
+      "targetHandle": "generator",
+      "type": "smoothstep"
+    }
+  ],
+  "groups": []
+}

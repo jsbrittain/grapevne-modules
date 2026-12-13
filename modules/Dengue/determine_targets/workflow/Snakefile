@@ -1,0 +1,71 @@
+"""Sampling (Background)
+"""
+configfile: "config/config.yaml"
+import os
+import re
+from fnmatch import fnmatch
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+# Checkpoints must be globally unqiue
+cp_name = f"{gv.namespace}_wait_for_input_trigger"
+unique_cp_name = cp_name
+index = 1
+while unique_cp_name in dir(checkpoints):
+    unique_cp_name = f"{cp_name}_{index}"
+    index += 1
+
+
+# Read files from the input folder
+
+checkpoint:
+    name:
+        unique_cp_name
+    input:
+        # Input trigger to execute workflow
+        gv.input('generator', gv.params('Triggers', 'Parse inputs')),
+    output:
+        trigger = touch(gv.output("out", "trigger")),
+        # Places a marker in the input folder. This is required to carry the input
+        # namespace into the get_folder_list() function; otherwise, gv.input("generator") is
+        # evaluated according to the first rule in the 'entire' workflow.
+        input_mark = touch(gv.input("generator", f".{unique_cp_name}.mark")),
+
+def get_folder_list(wc):
+    input_mark = getattr(checkpoints, unique_cp_name).get().output.input_mark
+    input_folder = os.path.dirname(input_mark)
+
+    input_pattern = gv.param("Input Pattern")  # (params references the wrong workspace?)
+    output_pattern = gv.param("Output Pattern")
+
+    # Convert the input pattern into a regex to extract wildcard fields
+    regex_pattern = re.escape(input_pattern)
+    regex_pattern = regex_pattern.replace(r"\*", ".*").replace(r"\?", ".")
+    regex_pattern = re.sub(r"\\\{(\w+)\\\}", r"(?P<\1>.+?)", regex_pattern)
+
+    # Prepare results
+    matched_files = []
+    for filename in os.listdir(input_folder):
+        match = re.match(regex_pattern, filename)
+        if match:
+            # Generate new filename based on the output pattern
+            new_filename = output_pattern.format(**match.groupdict())
+            matched_files.append((filename, new_filename))
+    return [mapped for orig, mapped in matched_files]
+
+rule target:
+    input:
+        expand(
+            gv.input("target", "{lineage}"),
+            lineage=get_folder_list,
+        )
+    output:
+        touch(gv.output("out", gv.params('Triggers', 'Parse inputs')))
+
+# Test rule
+
+rule _test:
+    input:
+        gv.output("out", gv.params('Triggers', 'Parse inputs'))

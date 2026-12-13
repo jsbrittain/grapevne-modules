@@ -1,0 +1,38 @@
+# Step 8: Translate sequences
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule remove_incongruent_sequences:
+    input:
+        ml_tree = gv.input("fasta", "timetree_{major_lineages}/timetree.nexus"),
+        aln = gv.input("metadata", "subsampled_{major_lineages}.fasta"),
+        metadata = gv.input("metadata", "subsampled_{major_lineages}_infoTbl.csv"),
+        script = gv.script("remove_incongruent_sequences.R")
+    output:
+        pruned_fasta = gv.output("out", "subsampled_{major_lineages}.fasta"),
+        pruned_csv = gv.output("out", "subsampled_{major_lineages}_infoTbl.csv"),
+    log:
+        gv.log("remove_incongruent_sequences_{major_lineages}.log")
+    conda:
+        gv.env("r_env.yaml")
+    params:
+        outdir = gv.output(),
+    shell:
+        """
+        Rscript {input.script} \
+            --fasta {input.aln} \
+            --tree {input.ml_tree} \
+            --metadata {input.metadata} \
+            --outfile {params.outdir}/subsampled_{wildcards.major_lineages} \
+            2>&1 | tee {log}
+        """
+
+rule _test:
+    input:
+        expand(
+            gv.output("out", "subsampled_{major_lineages}.fasta"),
+            major_lineages = ["Dengue_1", "Dengue_2", "Dengue_3", "Dengue_4"],
+        ),

@@ -1,0 +1,4 @@
+Source: tutorial.csv
+Columns:
+- Date_reported
+- New_cases

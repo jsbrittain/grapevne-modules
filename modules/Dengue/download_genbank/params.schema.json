@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "Sequence": {
+      "type": "string"
+    },
+    "Data format": {
+      "type": "string"
+    },
+    "Date": {
+      "type": "string"
+    },
+    "Command line arguments": {
+      "type": "array"
+    }
+  },
+  "additionalProperties": false
+}

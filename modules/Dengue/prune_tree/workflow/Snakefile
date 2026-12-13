@@ -1,0 +1,32 @@
+# Step 8: Translate sequences
+configfile: "config/config.yaml"
+import os
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule prune_tree:
+    input:
+        outliers = gv.input("in", "timetree_{major_lineages}/outliers.tsv"),
+        tree = gv.input("in", "timetree_{major_lineages}/timetree.nexus"),
+    output:
+        pruned_tree = gv.output("out", "timetree_{major_lineages}/timetree.nexus"),
+    log:
+        gv.log("prune_{major_lineages}_tree.log")
+    conda:
+        gv.env("gotree.yaml")
+    shell:
+        """
+        gotree prune \
+            -f {input.outliers} \
+            -i {input.tree} \
+            --format nexus 1> {output.pruned_tree} 2> {log}
+        """
+
+rule _test:
+    input:
+        expand(
+            gv.output("out", "timetree_{major_lineages}/timetree.nexus"),
+            major_lineages=["Dengue_1", "Dengue_2", "Dengue_3", "Dengue_4"],
+        ),

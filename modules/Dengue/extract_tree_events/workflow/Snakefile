@@ -1,0 +1,37 @@
+# Step 8: Translate sequences
+configfile: "config/config.yaml"
+import os
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule extract_tree_events:
+    input:
+        tree_file=gv.input("nexus", "{major_lineages}/annotated_tree.nexus"),
+        metadata=gv.input("metadata", "subsampled_{major_lineages}_infoTbl.csv"),
+        script=gv.script("AncestralChanges.py")
+    output:
+        events_file=gv.output("out", "{major_lineages}/annotated_tree_events.csv")
+    conda:
+        gv.env("python.yaml")
+    log:
+        gv.log("{major_lineages}.log")
+    params:
+        trait=gv.param("Trait"),
+    shell:
+        """
+        python {input.script} \
+            --input {input.tree_file} \
+            --metadata {input.metadata} \
+            --output {output.events_file} \
+            --trait {params.trait} \
+            2>&1 | tee {log}
+        """
+
+rule _test:
+    input:
+        expand(
+            gv.output("out", "{major_lineages}/annotated_tree_events.csv"),
+            major_lineages=["Dengue_1", "Dengue_2", "Dengue_3", "Dengue_4"],
+        ),

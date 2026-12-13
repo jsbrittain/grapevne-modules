@@ -1,0 +1,27 @@
+"""Plot a column from a data file."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+rule target:
+    input:
+        source=gv.input("in", gv.param("Source")),
+        script=gv.script("plotcol.py"),
+    output:
+        gv.output("out", "plot.png"),
+    log:
+        gv.log("plot.log"),
+    params:
+        col_x=gv.param("Column_X"),
+        col_y=gv.param("Column_Y"),
+    conda:
+        gv.env("conda.yaml"),
+    shell:
+        """
+        python {input.script} \
+            --source="{input.source}" \
+            --col_x="{params.col_x}" \
+            --col_y="{params.col_y}" \
+            --dest="{output}"
+        """

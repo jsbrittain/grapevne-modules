@@ -1,0 +1,19 @@
+schema_version: 2
+kind: module
+name: remove_incongruent_sequences
+title: RemoveIncongruentSequences
+version: 1.0.0
+description: ""
+ports:
+  - ref: fasta
+    label: fasta
+  - ref: metadata
+    label: metadata
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: remove_incongruent_sequences

@@ -1,0 +1,20 @@
+schema_version: 2
+kind: module
+name: tree_time_mugration
+title: TreeTimeMugration
+version: 1.0.0
+description: ""
+ports:
+  - ref: nexus
+    label: nexus
+  - ref: metadata
+    label: metadata
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: mugration

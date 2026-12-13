@@ -1,0 +1,19 @@
+schema_version: 2
+kind: module
+name: combine_taxa_and_cleaned_trees
+title: CombineTaxaAndCleanedTrees
+version: 1.0.0
+description: Remove annotations from a tree file
+ports:
+  - ref: original
+    label: original
+  - ref: cleaned
+    label: cleaned
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: combine_taxa_and_cleaned_trees

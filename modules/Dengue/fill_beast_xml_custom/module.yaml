@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: fill_beast_xml_custom
+title: FillBeastXMLCustom
+version: 1.0.0
+description: Generates a BEAST-compatible XML file with a completely variable name.
+ports:
+  - ref: in
+    label: in
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: fill_beast_xml_custom

@@ -1,0 +1,33 @@
+"""
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule hyphy_cln:
+    input:
+        fasta_file = gv.input("in", "subsampled_{major_lineages}.fasta"),
+    output:
+        cleaned_fasta = gv.output("out", "subsampled_{major_lineages}.fasta"),
+    conda:
+        gv.env("hyphy.yaml")
+    log:
+        gv.log("hyphy_cln_{major_lineages}.log")
+    shell:
+        """
+        touch {output.cleaned_fasta}
+        hyphy cln \
+            Universal \
+            {input.fasta_file} \
+            "Yes/Yes" \
+            {output.cleaned_fasta} \
+            > {log} 2>&1
+        """
+
+rule _test:
+    input:
+        gv.output("out", "subsampled_Dengue_1.fasta"),
+        gv.output("out", "subsampled_Dengue_2.fasta"),
+        gv.output("out", "subsampled_Dengue_4.fasta"),

@@ -1,0 +1,90 @@
+"""Sampling (Background)
+"""
+configfile: "config/config.yaml"
+import os
+import re
+import shutil
+from pathlib import Path
+from fnmatch import fnmatch
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+# Checkpoints must be globally unqiue
+cp_name = f"{gv.namespace}_wait_for_input_trigger"
+unique_cp_name = cp_name
+index = 1
+while unique_cp_name in dir(checkpoints):
+    unique_cp_name = f"{cp_name}_{index}"
+    index += 1
+
+
+# Read files from the input folder
+
+checkpoint:
+    name:
+        # Checkpoints must be globally unique
+        unique_cp_name
+    input:
+        # Input trigger to execute workflow
+        gv.input("in", gv.params('Triggers', 'Parse inputs')),
+    output:
+        trigger = touch(gv.output("out", "trigger")),
+        # Places a marker in the input folder. This is required to carry the input
+        # namespace into the get_folder_list() function; otherwise, gv.input("in") is
+        # evaluated according to the first rule in the 'entire' workflow.
+        input_mark = touch(gv.input("in", f".{unique_cp_name}.mark")),
+
+def get_folder_list(wc):
+    trigger_file = getattr(checkpoints, unique_cp_name).get().output.trigger 
+    output_folder = os.path.dirname(trigger_file)
+    input_mark = getattr(checkpoints, unique_cp_name).get().output.input_mark
+    input_folder = os.path.dirname(input_mark)
+
+    input_pattern = gv.param("Input Pattern")  # (params references the wrong workspace?)
+    output_pattern = gv.param("Output Pattern")
+
+    # Convert the input pattern into a regex to extract wildcard fields
+    regex_pattern = re.escape(input_pattern)
+    regex_pattern = regex_pattern.replace(r"\*", ".*").replace(r"\?", ".")
+    regex_pattern = re.sub(r"\\\{(\w+)\\\}", r"(?P<\1>.+?)", regex_pattern)
+
+    # Prepare results
+    matched_file = None
+    filelist = os.listdir(input_folder)
+    for filename in filelist:
+        match = re.match(regex_pattern, filename)
+        if match:
+            # Generate new filename based on the output pattern
+            new_filename = output_pattern.format(**match.groupdict())
+            if new_filename == wc.filename:
+                matched_file = (filename, new_filename)
+
+    if not matched_file:
+        raise NameError
+
+    orig, mapped = matched_file
+    orig_path = os.path.join(input_folder, orig)
+    mapped_path = os.path.join(output_folder, mapped)
+    Path(output_folder).mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(orig_path, mapped_path)
+    return orig_path
+    
+
+# Preserve module-specific wrapper function
+input_wrapper = input
+
+rule rename:
+    input:
+        get_folder_list,
+    output:
+        gv.output("out", "{filename}"),
+
+# Test rule
+
+rule _test:
+    input:
+        gv.output("out", "A.fasta"),
+        gv.output("out", "B.fasta"),
+        gv.output("out", "C.fasta"),

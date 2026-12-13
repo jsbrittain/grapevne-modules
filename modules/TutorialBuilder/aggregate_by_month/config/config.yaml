@@ -1,0 +1,7 @@
+Source: tutorial.csv
+DateColumn: Date_reported
+Columns:
+- New_cases
+- Cumulative_cases
+- New_deaths
+- Cumulative_deaths

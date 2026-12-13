@@ -1,0 +1,17 @@
+schema_version: 2
+kind: module
+name: sequence_alignment
+title: SequenceAlignment
+version: 1.0.0
+description: Sequence alignment for Dengue serotypes
+ports:
+  - ref: in
+    label: In
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: sequence_alignment

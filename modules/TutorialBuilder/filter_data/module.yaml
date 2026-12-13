@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: filter_data
+title: Filter
+version: 1.0.0
+description: Filter data based on a list of criteria.
+ports:
+- ref: in
+  label: in
+outputs:
+- ref: out
+  namespace: out
+  label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: target

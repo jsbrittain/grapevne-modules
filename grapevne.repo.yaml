@@ -5,9 +5,113 @@ description: Reference modules and scenes for the GRAPEVNE v2 workflow contract.
 maintainers:
   - name: jsbrittain
 modules:
+  - path: modules/Dengue/add_genotype_information
+    version: 1.0.0
+  - path: modules/Dengue/assign_serotype_and_genotype_nextclade
+    version: 1.0.0
+  - path: modules/Dengue/combine_taxa_and_cleaned_trees
+    version: 1.0.0
+  - path: modules/Dengue/determine_targets
+    version: 1.0.0
+  - path: modules/Dengue/download_genbank
+    version: 1.0.0
+  - path: modules/Dengue/export
+    version: 1.0.0
+  - path: modules/Dengue/extract_tree_events
+    version: 1.0.0
+  - path: modules/Dengue/fertree
+    version: 1.0.0
+  - path: modules/Dengue/fill_beast_xml_custom
+    version: 1.0.0
+  - path: modules/Dengue/filter_africa_strains
+    version: 1.0.0
+  - path: modules/Dengue/filter_genotypes_data
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_cln
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_contrast_fel
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_fel
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_fubar
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_label_trees
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_meme
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_remove_dupes
+    version: 1.0.0
+  - path: modules/Dengue/hyphy_slac
+    version: 1.0.0
+  - path: modules/Dengue/merge_genbank_gisaid
+    version: 1.0.0
+  - path: modules/Dengue/mugration
+    version: 1.0.0
+  - path: modules/Dengue/mutations
+    version: 1.0.0
+  - path: modules/Dengue/partition_into_genotypes
+    version: 1.0.0
+  - path: modules/Dengue/plot_viral_movements
+    version: 1.0.0
+  - path: modules/Dengue/process_dengue_data
+    version: 1.0.0
+  - path: modules/Dengue/process_genbank_data
+    version: 1.0.0
+  - path: modules/Dengue/process_gisaid_data
+    version: 1.0.0
+  - path: modules/Dengue/prune_tree
+    version: 1.0.0
+  - path: modules/Dengue/reformatting
+    version: 1.0.0
+  - path: modules/Dengue/remove_annotations
+    version: 1.0.0
+  - path: modules/Dengue/remove_dupes_from_meta_data
+    version: 1.0.0
+  - path: modules/Dengue/remove_incongruent_sequences
+    version: 1.0.0
+  - path: modules/Dengue/rename
+    version: 1.0.0
+  - path: modules/Dengue/run_beast
+    version: 1.0.0
+  - path: modules/Dengue/sequence_alignment
+    version: 1.0.0
+  - path: modules/Dengue/split_genome_and_qc
+    version: 1.0.0
+  - path: modules/Dengue/subsample_lineages
+    version: 1.0.0
+  - path: modules/Dengue/translation
+    version: 1.0.0
+  - path: modules/Dengue/tree_building
+    version: 1.0.0
+  - path: modules/Dengue/tree_building_no_stop_codons
+    version: 1.0.0
+  - path: modules/Dengue/tree_time
+    version: 1.0.0
+  - path: modules/Dengue/tree_time_bioconda
+    version: 1.0.0
+  - path: modules/Dengue/tree_time_mugration
+    version: 1.0.0
+  - path: modules/HelloWorld/hello
+    version: 1.0.0
   - path: modules/Tutorial/copy_run
+    version: 1.0.0
+  - path: modules/Tutorial/pipeline
     version: 1.0.0
   - path: modules/Tutorial/touch
     version: 1.0.0
-  - path: modules/Tutorial/pipeline
+  - path: modules/TutorialBuilder/aggregate_by_month
+    version: 1.0.0
+  - path: modules/TutorialBuilder/download
+    version: 1.0.0
+  - path: modules/TutorialBuilder/filter_data
+    version: 1.0.0
+  - path: modules/TutorialBuilder/plot_data
+    version: 1.0.0
+  - path: modules/TutorialBuilder/select_columns
+    version: 1.0.0
+  - path: modules/TutorialBuilder/template
+    version: 1.0.0
+  - path: modules/Utility/fixture_gisaid
+    version: 1.0.0
+  - path: modules/Utility/link_local_folder
     version: 1.0.0

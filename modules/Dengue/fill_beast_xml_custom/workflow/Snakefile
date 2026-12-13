@@ -1,0 +1,39 @@
+"""Generates a BEAST-compatible XML file with a completely variable name.
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule fill_beast_xml_custom:
+    input:
+        script = gv.script("xml_parser.py"),
+        nexus = gv.input("in", "timetree_{major_lineages}/timetree.nexus"),
+        template = gv.resource("template.j2"),
+    output:
+        xml = gv.output("out", "{major_lineages}.xml"),
+    params:
+        chain_length = gv.params("Chain length"),
+        output_stem = "lineage_{major_lineages}",
+    conda:
+        gv.env("python_env_beast.yaml"),
+    log:
+        gv.log("fill_beast_{major_lineages}.log")
+    shell:
+        """
+        python3 {input.script} \
+            -n {input.nexus} \
+            -o {params.output_stem} \
+            -c {params.chain_length} \
+            -f {output.xml} \
+            -p {input.template} \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "Dengue_1.xml"),
+        gv.output("out", "Dengue_2.xml"),
+        gv.output("out", "Dengue_4.xml"),

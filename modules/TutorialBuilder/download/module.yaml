@@ -1,0 +1,16 @@
+schema_version: 2
+kind: module
+name: download
+title: Download
+version: 1.0.0
+description: Download a file from a URL.
+ports: []
+outputs:
+- ref: out
+  namespace: out
+  label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: target

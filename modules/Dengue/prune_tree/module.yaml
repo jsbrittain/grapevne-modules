@@ -1,0 +1,17 @@
+schema_version: 2
+kind: module
+name: prune_tree
+title: PruneTree
+version: 1.0.0
+description: ""
+ports:
+  - ref: in
+    label: In
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: prune_tree

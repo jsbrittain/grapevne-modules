@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "Model": {
+      "type": "string"
+    },
+    "Command line arguments": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

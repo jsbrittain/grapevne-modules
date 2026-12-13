@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: split_genome_and_qc
+title: SplitGenomeAndQC
+version: 1.0.0
+description: Segregating E gene and Whole Genomes and performing quaility control
+ports:
+  - ref: in
+    label: In
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: split_genome_and_QC

@@ -1,0 +1,14 @@
+channels:
+- conda-forge
+dependencies:
+- r-base>=4.4
+- r-optparse
+- r-dplyr
+- r-lubridate
+- r-tidyr
+- r-readr
+- r-ape
+- r-seqinr
+- r-countrycode
+- r-ggplot2
+- r-purrr

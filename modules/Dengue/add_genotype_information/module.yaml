@@ -1,0 +1,19 @@
+schema_version: 2
+kind: module
+name: add_genotype_information
+title: AddGenotypeInformation
+version: 1.0.0
+description: Add genotype and lineage information to metadata
+ports:
+  - ref: genotype
+    label: genotype
+  - ref: metadata
+    label: metadata
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: add_genotype_information

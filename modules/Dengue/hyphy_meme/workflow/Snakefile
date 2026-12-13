@@ -1,0 +1,37 @@
+"""HyPhy selection pressure w/ MEME
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule hyphy_meme:
+    input:
+        alignment_file = gv.input("in", "subsampled_{major_lineages}.fasta"),
+    output:
+        outfile = gv.output("out", "meme_{major_lineages}.json"),
+    params:
+        branches = gv.params("Branches"),
+    threads:
+        gv.params("threads"),
+    conda:
+        gv.env("hyphy.yaml")
+    log:
+        gv.log("hyphy_meme_{major_lineages}.log")
+    shell:
+        """
+        mpirun -np {threads} \
+            HYPHYMPI meme \
+            --alignment {input.alignment_file} \
+            --branches {params.branches} \
+            --output {output.outfile} \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "meme_Dengue_1.json"),
+        gv.output("out", "meme_Dengue_2.json"),
+        gv.output("out", "meme_Dengue_4.json"),

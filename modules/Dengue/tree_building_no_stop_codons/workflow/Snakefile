@@ -1,0 +1,32 @@
+"""Tree-building (no stop codons)
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule treebuilding_no_stop_condons:
+    input:
+        aln = gv.input("in", "subsampled_{major_lineages}.fasta"),
+    output:
+        tree = gv.output("out", "subsampled_{major_lineages}.treefile"),
+    params:
+        prefix = gv.output("out", "subsampled_{major_lineages}"),
+        model = gv.param("model"),
+    conda:
+        gv.env("iqtree.yaml")
+    log:
+        gv.log("iqtree_{major_lineages}_hyphy.log")
+    message:
+        "Inferring maximum likelihood phylogenetic trees for major_lineages {wildcards.major_lineages} using IQ-TREE."
+    shell:
+        """
+        iqtree2 -s {input.aln} -m {params.model} -pre {params.prefix} -redo > {log} 2>&1
+        """
+
+rule _test:
+    input:
+        gv.output("out", "subsampled_Dengue_1.treefile"),
+        gv.output("out", "subsampled_Dengue_2.treefile"),
+        gv.output("out", "subsampled_Dengue_4.treefile"),

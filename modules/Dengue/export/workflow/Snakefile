@@ -1,0 +1,54 @@
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+serotype = ["Dengue_1", "Dengue_2", "Dengue_3", "Dengue_4"]
+
+
+rule all:
+    input:
+        expand(
+            gv.output("out", f"dengue_{serotype}.json"),
+            serotype=serotype,
+        ),
+
+
+"""Exporting data files for auspice"""
+
+
+rule export:
+    input:
+        tree=gv.input("treetime", "timetree_{serotype}.tree"),
+        metadata=gv.input("subsample", "subsampled_{serotype}_infoTbl.csv"),
+        branch_lengths=gv.input("treetime", "{serotype}_branch_lengths.json"),
+        traits=gv.input("mugrations", "traits_{serotype}.json"),
+        aa_muts=gv.input("translation", "aa_muts_{serotype}.json"),
+        nt_muts=gv.input("mutations", "subsampled_{serotype}_mutations.json"),
+        auspice_config=gv.resource("auspice_config.json"),
+    output:
+        auspice_json=gv.output("out", "dengue_{serotype}.json"),
+    conda:
+        gv.env("nextstrain_all.yaml")
+    log:
+        gv.log("export_{serotype}.log")
+    message:
+        "Export for visualisation in Auspice"
+    shell:
+        """
+        augur export v2 \
+            --tree {input.tree} \
+            --metadata {input.metadata} \
+            --node-data {input.branch_lengths} {input.traits} {input.nt_muts} {input.aa_muts} \
+            --auspice-config {input.auspice_config} \
+            --output {output.auspice_json} \
+            2>&1 | tee {log}
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "dengue_Dengue_1.json"),
+        gv.output("out", "dengue_Dengue_2.json"),
+        gv.output("out", "dengue_Dengue_3.json"),
+        gv.output("out", "dengue_Dengue_4.json"),

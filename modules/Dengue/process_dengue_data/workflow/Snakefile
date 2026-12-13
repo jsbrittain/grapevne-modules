@@ -1,0 +1,46 @@
+"""Split input data into Dengue serotypes, add serotypes to sequence name and generate
+sequence specific metadata.
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule process_dengue_data:
+    input:
+        metadata=gv.input("in", "infoTbl.csv"),
+        fasta=gv.input("in", "Unaligned.fasta"),
+        script=gv.script("split_dengue.R"),
+    output:
+        fasta=gv.output("out", "Unaligned_{serotype}.fasta"),
+        csv=gv.output("out", "Unaligned_{serotype}_infoTbl.csv"),
+        tsv=gv.output("out", "Unaligned_{serotype}_infoTbl.txt"),
+    params:
+        output_dir=gv.output(),
+    log:
+        gv.log("process_data_{serotype}.log"),
+    message:
+        (
+            "Split into serotype, add serotypes to sequence name and generate "
+            "sequence specific metadata ({wildcards.serotype})"
+        )
+    conda:
+        gv.env("dengue.yaml")
+    shell:
+        """
+        mkdir -p {params.output_dir}
+        Rscript {input.script} \
+            --metadata {input.metadata} \
+            --fasta {input.fasta} \
+            --outfile {params.output_dir}/Unaligned_ \
+            > {log} 2>&1
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "Unaligned_Dengue_1.fasta"),
+        gv.output("out", "Unaligned_Dengue_2.fasta"),
+        gv.output("out", "Unaligned_Dengue_3.fasta"),
+        gv.output("out", "Unaligned_Dengue_4.fasta"),

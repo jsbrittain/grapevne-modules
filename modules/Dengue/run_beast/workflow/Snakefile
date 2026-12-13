@@ -1,0 +1,48 @@
+"""Thorney BEAST
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+def workspace(path=None, workspace=None):
+    name = os.path.basename(gv.output())
+    if path:
+        return os.path.join("workspace", name, path)
+    else:
+        return os.path.join("workspace", name)
+
+
+rule run_beast:
+    input:
+        xml = gv.input("in", "{major_lineages}.xml"),
+        beast_jar = gv.resource("beast.jar"),
+    output:
+        log = gv.output("out", "lineage_{major_lineages}.log"),
+        trees = gv.output("out", "lineage_{major_lineages}.trees"),
+    params:
+        workdir = workspace(),
+    conda:
+        gv.env("beast_env.yml")
+    log:
+        gv.log("{major_lineages}_run.log")
+    shell:
+        """
+        ROOT_DIR=$(pwd)
+        mkdir -p {params.workdir}
+        cp {input.beast_jar} {params.workdir}
+        pushd {params.workdir}
+        java \
+            -jar beast.jar \
+            -overwrite \
+            ${{ROOT_DIR}}/{input.xml} 2>&1 | tee ${{ROOT_DIR}}/{log}
+        popd
+        mv {params.workdir}/lineage_{wildcards.major_lineages}.log {output.log}
+        mv {params.workdir}/lineage_{wildcards.major_lineages}.trees {output.trees}
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "lineage_1I_K.log"),
+        gv.output("out", "lineage_1I_K.trees"),

@@ -1,0 +1,59 @@
+"""Process data from GISAID
+
+Params:
+
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+# Determine tsv/fasta filenames
+filestem = gv.param("Filename")
+if filestem.endswith(".tsv"):
+    filestem = filestem[:-4]
+elif filestem.endswith(".fasta"):
+    filestem = filestem[:-6]
+tsv_file = f"{filestem}.tsv"
+fasta_file = f"{filestem}.fasta"
+
+
+rule process_data_GISAID:
+    input:
+        script=gv.script("clean_metadata_and_fasta_GISAID.R"),
+        metadata=gv.input("in", tsv_file),
+        fasta=gv.input("in", fasta_file),
+    output:
+        fasta_files = gv.output("out", "Unaligned_gisaid.fasta"),
+        info_tables_txt = gv.output("out", "infoTbl_gisaid.txt"),
+        info_tables_csv = gv.output("out", "infoTbl_gisaid.csv"),
+    params:
+        start_date = gv.param('Start date'),
+        end_date = gv.param('End date'),
+        host = gv.param('Host'),
+    conda:
+        gv.env("r_env.yaml"),
+    log:
+        gv.log("process_genomic_data_gisaid.log")
+    message:
+        "Processing and cleaning data downloaded from GISAID"
+    shell:
+        """
+        Rscript {input.script} \
+            --metadata {input.metadata} \
+            --fasta {input.fasta} \
+            --start_date {params.start_date} \
+            --end_date {params.end_date} \
+            --host "{params.host}" \
+            --outfile_fasta {output.fasta_files} \
+            --outfile_csv {output.info_tables_csv} \
+            --outfile_tsv {output.info_tables_txt} \
+            > {log} 2>&1
+        """
+
+rule _test:
+    input:
+        fasta_files = gv.output("out", "Unaligned_gisaid.fasta"),
+        info_tables_txt = gv.output("out", "infoTbl_gisaid.txt"),
+        info_tables_csv = gv.output("out", "infoTbl_gisaid.csv"),

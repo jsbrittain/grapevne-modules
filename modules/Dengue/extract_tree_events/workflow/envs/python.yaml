@@ -1,0 +1,9 @@
+channels:
+- conda-forge
+- bioconda
+dependencies:
+- python>=3.11
+- pip
+- pip:
+  - seaborn>=0.13
+  - baltic>=0.3

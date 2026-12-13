@@ -1,0 +1,19 @@
+schema_version: 2
+kind: module
+name: mugration
+title: Mugration
+version: 1.0.0
+description: ""
+ports:
+  - ref: treetime
+    label: treetime
+  - ref: subsample
+    label: subsample
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+entrypoint: workflow/Snakefile
+target: mugration

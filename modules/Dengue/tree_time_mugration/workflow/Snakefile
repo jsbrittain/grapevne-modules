@@ -1,0 +1,39 @@
+# Step 8: Translate sequences
+configfile: "config/config.yaml"
+import os
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+rule mugration:
+    input:
+        tree = gv.input("nexus", "timetree_{major_lineages}/timetree.nexus"),
+        metadata = gv.input("metadata", "subsampled_{major_lineages}_infoTbl.csv"),
+    output:
+        mugration = gv.output("out", "{major_lineages}/annotated_tree.nexus"),
+    conda:
+        gv.env("treetime.yaml")
+    params:
+        attribute = gv.param("Attribute"),
+        outdir = gv.output(),
+    log:
+        gv.log("{major_lineages}.log")
+    message:
+        "Performing mugration analysis for major_lineages {wildcards.major_lineages}"
+    shell:
+        """
+        mkdir -p {params.outdir}/{wildcards.major_lineages}
+        treetime mugration \
+            --tree {input.tree} \
+            --states {input.metadata} \
+            --attribute {params.attribute} \
+            --outdir {params.outdir}/{wildcards.major_lineages} \
+            2>&1 | tee {log}
+        """
+
+rule _test:
+    input:
+        expand(
+            gv.output("out", "{major_lineages}/annotated_tree.nexus"),
+            major_lineages=["Dengue_1", "Dengue_2", "Dengue_3", "Dengue_4"],
+        ),

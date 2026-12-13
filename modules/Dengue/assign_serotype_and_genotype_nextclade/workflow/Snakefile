@@ -1,0 +1,51 @@
+"""Assign Genotype Using Nextclade
+"""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+file_list = [
+    "genome_annotation.gff3",
+    "pathogen.json",
+    "reference.fasta",
+    "sequences.fasta",
+    "tree.json",
+]
+
+
+rule assign_serotype_and_genotype_nextclade:
+    input:
+        map(gv.resource,
+            expand(
+                "datasets/{{serotype}}/{file}",
+                file=file_list,
+            ),
+        ),
+        fasta=gv.input("in", "Unaligned_{serotype}.fasta"),
+    output:
+        csv=gv.output("out", "nextclade_output_{serotype}/nextclade.csv"),
+    params:
+        outdir=gv.output("out", "nextclade_output_{serotype}/"),
+        dataset=gv.resource("datasets/{serotype}"),
+    conda:
+        gv.env("nextstrain_all.yaml")
+    log:
+        gv.log("assign_serotype_and_genotype_{serotype}.log")
+    message:
+        "Split into serotype, add serotypes to sequence name and generate sequence specific metadata"
+    shell:
+        """
+        mkdir -p {params.outdir}
+        nextclade run \
+            --input-dataset {params.dataset} \
+            --output-all={params.outdir} \
+            {input.fasta} > {log} 2>&1
+        """
+
+rule _test:
+    input:
+        gv.output("out", "nextclade_output_Dengue_1/nextclade.csv"),
+        gv.output("out", "nextclade_output_Dengue_2/nextclade.csv"),
+        gv.output("out", "nextclade_output_Dengue_3/nextclade.csv"),
+        gv.output("out", "nextclade_output_Dengue_4/nextclade.csv"),

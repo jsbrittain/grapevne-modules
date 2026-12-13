@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: template
+title: Template
+version: 1.0.0
+description: Template module that copies a named input file to a named output file.
+ports:
+- ref: in
+  label: in
+outputs:
+- ref: out
+  namespace: out
+  label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: target

@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: tree_building_no_stop_codons
+title: TreeBuildingNoStopCodons
+version: 1.0.0
+description: Tree-building (no stop codons)
+ports:
+  - ref: in
+    label: aln
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: treebuilding_no_stop_condons

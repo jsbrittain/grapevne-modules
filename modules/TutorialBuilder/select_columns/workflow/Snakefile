@@ -1,0 +1,26 @@
+"""Select columns from a data file."""
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+import json
+
+gv = Grapevne(config)
+
+rule target:
+    input:
+        source=gv.input("in", gv.param("Source")),
+        script=gv.script("select_col.py"),
+    output:
+        gv.output("out", gv.param("Source")),
+    log:
+        gv.log("select.log"),
+    params:
+        cols=json.dumps(gv.param("Columns")).replace('"', "'"),
+    conda:
+        gv.env("conda.yaml"),
+    shell:
+        """
+        python {input.script} \
+            --source="{input.source}" \
+            --dest="{output}" \
+            --cols="{params.cols}"
+        """

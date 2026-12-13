@@ -1,0 +1,18 @@
+schema_version: 2
+kind: module
+name: process_genbank_data
+title: ProcessGenbankData
+version: 1.0.0
+description: Process data from Genbank
+ports:
+  - ref: in
+    label: In
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: process_genbank_data

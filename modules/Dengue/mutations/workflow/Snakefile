@@ -1,0 +1,38 @@
+# Step 7: Infer "ancestral" mutations across the tree
+configfile: "config/config.yaml"
+from grapevne_helper import Grapevne
+
+gv = Grapevne(config)
+
+
+rule mutations:
+    input:
+        aln=gv.input("fasta", "subsampled_{serotype}.fasta"),
+        time_tree=gv.input("metadata", "timetree_{serotype}.tree"),
+    output:
+        mutations=gv.output("out", "subsampled_{serotype}_mutations.json"),
+    conda:
+        gv.env("nextstrain_all.yaml")
+    log:
+        gv.log("mutations_{serotype}.log")
+    message:
+        "Infer ancestral mutations across the tree"
+    params:
+        outdir=gv.output(),
+    shell:
+        """
+        augur ancestral \
+            --tree {input.time_tree} \
+            --alignment {input.aln} \
+            --inference joint \
+            --output-node-data {output.mutations} \
+            2>&1 | tee {log}
+        """
+
+
+rule _test:
+    input:
+        gv.output("out", "subsampled_Dengue_1_mutations.json"),
+        gv.output("out", "subsampled_Dengue_2_mutations.json"),
+        gv.output("out", "subsampled_Dengue_3_mutations.json"),
+        gv.output("out", "subsampled_Dengue_4_mutations.json"),

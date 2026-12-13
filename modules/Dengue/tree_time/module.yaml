@@ -1,0 +1,20 @@
+schema_version: 2
+kind: module
+name: tree_time
+title: TreeTime
+version: 1.0.0
+description: Inferring time-calibrated trees for each Dengue virus serotype
+ports:
+  - ref: fasta
+    label: fasta
+  - ref: metadata
+    label: metadata
+outputs:
+  - ref: out
+    namespace: out
+    label: Output
+params:
+  defaults: config/config.yaml
+  schema: params.schema.json
+entrypoint: workflow/Snakefile
+target: treetime

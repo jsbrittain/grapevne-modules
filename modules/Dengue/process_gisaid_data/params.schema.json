@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "Filename": {
+      "type": "string"
+    },
+    "Start date": {
+      "type": "string"
+    },
+    "End date": {
+      "type": "string"
+    },
+    "Host": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

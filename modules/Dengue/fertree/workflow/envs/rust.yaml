@@ -1,0 +1,9 @@
+channels:
+- conda-forge
+dependencies:
+- rust-script
+- r-base>=4.4
+- r-optparse
+- r-argparse
+- r-dplyr
+- r-ggplot2
