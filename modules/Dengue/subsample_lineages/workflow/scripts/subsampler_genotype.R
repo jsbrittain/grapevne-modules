@@ -1,7 +1,7 @@
 ## load packages
 required_packages <- c("optparse", "dplyr","lubridate","tidyr",
                        "readr","ape","seqinr","countrycode",
-                       "ggplot2","purrr","zoo","rlang","wrswoR")
+                       "ggplot2","purrr","zoo","rlang")
 
 # Function to load required packages
 load_packages <- function(packages) {
@@ -35,6 +35,13 @@ opt_parser <- OptionParser(
     make_option(c("-i", "--outfile_fasta_csv"), type="character", default="subsampled", help="Base name for output FASTA and CSV files.")
   )
 )
+
+# Weighted sampling without replacement using base R.
+weighted_sample <- function(n, size, prob) {
+  size <- max(0, min(as.integer(size), as.integer(n)))
+  if (size == 0) return(integer(0))
+  sample.int(n, size = size, replace = FALSE, prob = prob)
+}
 
 opt = parse_args(opt_parser)
 
@@ -181,7 +188,7 @@ if (!is.null(opt$number_sequences_local)) {
   number_sequences_local <- nrow(metadata_countries_of_interest)
 }
 
-df_sample <- sample_int_crank(n = nrow(metadata_countries_of_interest),number_sequences_local,
+df_sample <- weighted_sample(n = nrow(metadata_countries_of_interest),number_sequences_local,
                               metadata_countries_of_interest$weights)
 
 df_sample_location_of_interest <- metadata_countries_of_interest[df_sample,]
@@ -386,7 +393,7 @@ if (opt$sampling_method == 'Even') {
   # -------------------------------
   
   # Perform the sampling using the calculated number of sequences
-  df_sample <- sample_int_crank(
+  df_sample <- weighted_sample(
     nrow(background_metadata_even),             # Total number of background sequences
     number_sequences_background_calculated,     # Number of sequences to sample
     background_metadata_even$weights            # Weights for sampling
@@ -467,7 +474,7 @@ if (opt$sampling_method == 'Even') {
   
   ggsave(filename = paste0(opt$outfile_plots,"background_metadata_plot_proportional_", Serotype, ".pdf"), plot = plot_5)
   
-  df_sample <- sample_int_crank(n = nrow(background_metadata_proportional_with_variable),opt[["number_sequences_background"]],
+  df_sample <- weighted_sample(n = nrow(background_metadata_proportional_with_variable),opt[["number_sequences_background"]],
                                 background_metadata_proportional_with_variable$weights)
   
   background_sample_proportional <- background_metadata_proportional_with_variable[df_sample,]
