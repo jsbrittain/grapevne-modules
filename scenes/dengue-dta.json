@@ -8,7 +8,7 @@
       "name": "DownloadGenbank",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/download_genbank",
         "ref": {
@@ -33,7 +33,7 @@
       "name": "LinkLocalFolder",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Utility/link_local_folder",
         "ref": {
@@ -55,7 +55,7 @@
       "name": "ProcessGisaidData",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/process_gisaid_data",
         "ref": {
@@ -80,7 +80,7 @@
       "name": "ProcessDengueData",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/process_dengue_data",
         "ref": {
@@ -99,7 +99,7 @@
       "name": "MergeGenbankGISAID",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/merge_genbank_gisaid",
         "ref": {
@@ -118,7 +118,7 @@
       "name": "ProcessGenbankData",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/process_genbank_data",
         "ref": {
@@ -142,7 +142,7 @@
       "name": "SequenceAlignment",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/sequence_alignment",
         "ref": {
@@ -161,7 +161,7 @@
       "name": "AssignSerotypeAndGenotypeNextclade",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/assign_serotype_and_genotype_nextclade",
         "ref": {
@@ -180,7 +180,7 @@
       "name": "SplitGenomeAndQC",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/split_genome_and_qc",
         "ref": {
@@ -209,7 +209,7 @@
       "name": "AddGenotypeInformation",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/add_genotype_information",
         "ref": {
@@ -228,7 +228,7 @@
       "name": "FilterGenotypesData",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/filter_genotypes_data",
         "ref": {
@@ -252,7 +252,7 @@
       "name": "PartitionIntoGenotypes",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/partition_into_genotypes",
         "ref": {
@@ -279,7 +279,7 @@
       "name": "SubsampleLineages",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/subsample_lineages",
         "ref": {
@@ -307,7 +307,7 @@
       "name": "Reformatting",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/reformatting",
         "ref": {
@@ -326,7 +326,7 @@
       "name": "DetermineTargets",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/determine_targets",
         "ref": {
@@ -352,7 +352,7 @@
       "name": "Export",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/export",
         "ref": {
@@ -371,7 +371,7 @@
       "name": "TreeTime",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/tree_time",
         "ref": {
@@ -393,7 +393,7 @@
       "name": "Translation",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/translation",
         "ref": {
@@ -412,7 +412,7 @@
       "name": "Mutations",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/mutations",
         "ref": {
@@ -431,7 +431,7 @@
       "name": "Mugration",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/mugration",
         "ref": {
@@ -450,7 +450,7 @@
       "name": "TreeBuilding",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/tree_building",
         "ref": {
@@ -473,7 +473,7 @@
       "name": "Rename",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/rename",
         "ref": {
@@ -499,7 +499,7 @@
       "name": "TreeTimeBioconda",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/tree_time_bioconda",
         "ref": {
@@ -522,7 +522,7 @@
       "name": "PruneTree",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/prune_tree",
         "ref": {
@@ -541,7 +541,7 @@
       "name": "RemoveIncongruentSequences",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/remove_incongruent_sequences",
         "ref": {
@@ -560,7 +560,7 @@
       "name": "DetermineTargets_1",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/determine_targets",
         "ref": {
@@ -586,7 +586,7 @@
       "name": "TreeTimeMugration_Country",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/tree_time_mugration",
         "ref": {
@@ -608,7 +608,7 @@
       "name": "ExtractTreeEvents",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/extract_tree_events",
         "ref": {
@@ -630,7 +630,7 @@
       "name": "PlotViralMovements",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/plot_viral_movements",
         "ref": {
@@ -649,7 +649,7 @@
       "name": "DetermineTargets_2",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/determine_targets",
         "ref": {
@@ -675,7 +675,7 @@
       "name": "TreeTimeMugration_Continent",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/tree_time_mugration",
         "ref": {
@@ -697,7 +697,7 @@
       "name": "Fertree",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/fertree",
         "ref": {
@@ -720,7 +720,7 @@
       "name": "DetermineTargets_3",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/determine_targets",
         "ref": {
@@ -746,7 +746,7 @@
       "name": "DetermineTargets_4",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/determine_targets",
         "ref": {
@@ -772,7 +772,7 @@
       "name": "PlotViralMovements_1",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/plot_viral_movements",
         "ref": {
@@ -791,7 +791,7 @@
       "name": "ExtractTreeEvents_State",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/extract_tree_events",
         "ref": {
@@ -813,7 +813,7 @@
       "name": "TreeTimeMugration_State",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/Dengue/tree_time_mugration",
         "ref": {

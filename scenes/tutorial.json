@@ -8,7 +8,7 @@
       "name": "Download",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/TutorialBuilder/download",
         "ref": {
@@ -17,7 +17,7 @@
         }
       },
       "config": {
-        "url": "https://raw.githubusercontent.com/jsbrittain/grapevne-modules/main/test-data/tutorial.csv",
+        "url": "https://raw.githubusercontent.com/kraemer-lab/grapevne-modules/main/test-data/tutorial.csv",
         "Filename": "tutorial.csv"
       },
       "position": {
@@ -31,7 +31,7 @@
       "name": "Filter",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/TutorialBuilder/filter_data",
         "ref": {
@@ -56,7 +56,7 @@
       "name": "AggregateByMonth",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/TutorialBuilder/aggregate_by_month",
         "ref": {
@@ -85,7 +85,7 @@
       "name": "Select",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/TutorialBuilder/select_columns",
         "ref": {
@@ -111,7 +111,7 @@
       "name": "Plot",
       "source": {
         "type": "github",
-        "repo": "jsbrittain/grapevne-modules",
+        "repo": "kraemer-lab/grapevne-modules",
         "manifest_version": 2,
         "path": "modules/TutorialBuilder/plot_data",
         "ref": {
