@@ -1,14 +1,76 @@
 name: validate
 
-# Temporarily paused until the GRAPEVNE 0.5 core is merged into
-# kraemer-lab/GRAPEVNE@main. Then restore the scene validation workflow to check
-# out kraemer-lab/GRAPEVNE and build the Hello, Tutorial and Dengue scenes.
 on:
-  workflow_dispatch:
+  push:
+  pull_request:
 
 jobs:
-  paused:
+  validate:
     runs-on: ubuntu-latest
     steps:
-      - name: Validation temporarily paused
-        run: echo "Scene validation will resume after the GRAPEVNE 0.5 upstream merge."
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: kraemer-lab/GRAPEVNE
+          ref: main
+          path: .grapevne
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Enable corepack
+        run: corepack enable
+
+      - name: Build core
+        working-directory: .grapevne/core
+        run: |
+          yarn install --immutable
+          yarn build
+
+      - name: Validate repository and scenes
+        working-directory: .grapevne/core
+        run: |
+          yarn gvne validate ../../ ../../scenes/hello.json ../../scenes/tutorial.json ../../scenes/dengue-dta.json ../../scenes/dengue-dta-public.json ../../scenes/dengue-hyphy.json
+
+      - name: Prepare local scene copies
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from "node:fs";
+          for (const name of ["hello", "tutorial", "dengue-dta-public", "dengue-hyphy"]) {
+            const scene = JSON.parse(fs.readFileSync(`scenes/${name}.json`, "utf8"));
+            for (const node of scene.nodes) {
+              node.source = {
+                type: "local",
+                repo: "grapevne-modules",
+                manifest_version: 2,
+                path: node.source.path,
+                ref: { kind: "branch", value: "main" },
+              };
+            }
+            fs.writeFileSync(`/tmp/${name}.json`, JSON.stringify(scene, null, 2));
+          }
+          NODE
+
+      - name: Build scenes
+        working-directory: .grapevne/core
+        run: |
+          yarn gvne build /tmp/hello.json --repo ../../ -o /tmp/gvne-hello
+          yarn gvne build /tmp/tutorial.json --repo ../../ -o /tmp/gvne-tutorial
+          yarn gvne build /tmp/dengue-dta-public.json --repo ../../ -o /tmp/gvne-dengue-dta
+          yarn gvne build /tmp/dengue-hyphy.json --repo ../../ -o /tmp/gvne-dengue-hyphy
+
+      - name: Install Snakemake
+        run: python -m pip install "snakemake==9.27.2"
+
+      - name: Dry-run tutorial and public Dengue workflow
+        run: |
+          cd /tmp/gvne-tutorial
+          snakemake --snakefile workflow/Snakefile --dry-run --cores 1
+          cd /tmp/gvne-dengue-dta
+          snakemake --snakefile workflow/Snakefile --dry-run --cores 1
