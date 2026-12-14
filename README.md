@@ -104,7 +104,8 @@ no external dependencies. Do not install `grapevne` at runtime.
 ## Dengue
 
 The Dengue modules are a native v2 port of the v1 `kraemer-lab/vneyard` Dengue
-workflow. Two scenes are provided:
+workflow. The v1 repository is archived and no longer maintained; use this
+repository for v2 content. Three scenes are provided:
 
 - `dengue-dta.json` — original workflow requiring a local GISAID export.
 - `dengue-dta-public.json` — development/CI variant using public GenBank data
